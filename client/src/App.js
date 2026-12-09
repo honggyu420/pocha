@@ -1,30 +1,16 @@
 import './App.css';
-
-import ChatRoom from './pages/ChatRoom'
-import ClearChat from './pages/ClearChat'
-
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-} from "react-router-dom";
-
+import ChatRoom from './pages/ChatRoom';
+import ClearChat from './pages/ClearChat';
+import { Route, Switch } from 'wouter';
 
 function App() {
   return (
-    <Router>
-      <div className="App" style={{justifyContent:'center', display: 'flex'}}>
-
-        <Routes>
-
-          <Route exact path="/" component={ChatRoom} />
-          <Route exact path="/clearChat" component={ClearChat} />
-
-
-        </Routes>
-        
-      </div>
-    </Router>
+    <div className="App" style={{justifyContent: 'center', display: 'flex'}}>
+      <Switch>
+        <Route path="/" component={ChatRoom} />
+        <Route path="/clearChat" component={ClearChat} />
+      </Switch>
+    </div>
   );
 }
 
